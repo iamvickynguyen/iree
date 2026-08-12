@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 980" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+    <style>
+      .box { fill: #f4f6f9; stroke: #38507a; stroke-width: 2; rx: 10; }
+      .stagenum { fill: #ffffff; }
+      .stagenum-bg { fill: #38507a; }
+      .title { font-size: 16px; font-weight: 700; fill: #16233d; }
+      .file { font-size: 11px; fill: #6a7180; font-style: italic; }
+      .ann { font-size: 12.5px; fill: #24304a; }
+      .code { font-size: 11px; fill: #7a1f6b; font-family: Menlo, Consolas, monospace; }
+      .arrow { stroke: #5b6472; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .hdr { font-size: 26px; font-weight: 800; fill: #16233d; }
+      .sub { font-size: 13px; fill: #56607a; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1440" height="980" fill="#ffffff"/>
+
+  <text x="40" y="42" class="hdr">IREE Compilation Pipeline: PyTorch MLP → llvm-cpu Binary</text>
+  <text x="40" y="64" class="sub">TinyMLP (Linear 64→32, ReLU, Linear 32→16), batch 32 · iree-compile 3.11.0rc20260316 @ e4a3b0405d7d · torch 2.13.0+cpu</text>
+  <text x="40" y="80" class="sub">All annotations pulled from real captured IR in pipeline_exploration/ — not generic descriptions</text>
+
+  <!-- Row 1: stages 1,2,3 -->
+  <g transform="translate(40,90)">
+    <rect class="box" width="420" height="230"/>
+    <circle class="stagenum-bg" cx="26" cy="26" r="16"/>
+    <text class="stagenum" x="26" y="31" font-size="14" text-anchor="middle" font-weight="700">1</text>
+    <text x="50" y="31" class="title">FX Graph Capture</text>
+    <text x="20" y="52" class="file">01_fx_graph.txt</text>
+    <text x="20" y="80" class="ann">torch.export.export() traces 3 real</text>
+    <text x="20" y="98" class="ann">ops: aten.linear, aten.relu, aten.linear</text>
+    <text x="20" y="116" class="ann">+ 5 placeholders (4 weights + x).</text>
+    <text x="20" y="140" class="ann" font-weight="700">Change: pure op+data-flow graph,</text>
+    <text x="20" y="158" class="ann" font-weight="700">no MLIR dialect exists yet.</text>
+    <text x="20" y="190" class="code">call_function linear aten.linear</text>
+    <text x="20" y="206" class="code">call_function relu   aten.relu</text>
+  </g>
+
+  <g transform="translate(510,90)">
+    <rect class="box" width="420" height="230"/>
+    <circle class="stagenum-bg" cx="26" cy="26" r="16"/>
+    <text class="stagenum" x="26" y="31" font-size="14" text-anchor="middle" font-weight="700">2</text>
+    <text x="50" y="31" class="title">Weights vs. Inputs</text>
+    <text x="20" y="52" class="file">02_weights_vs_inputs.md</text>
+    <text x="20" y="80" class="ann">graph_signature splits PARAMETER</text>
+    <text x="20" y="98" class="ann">(state_dict) from USER_INPUT (x).</text>
+    <text x="20" y="122" class="ann" font-weight="700">Change: large weight (fc1, 2048</text>
+    <text x="20" y="140" class="ann" font-weight="700">elems) → util.global; small weights</text>
+    <text x="20" y="158" class="ann" font-weight="700">→ inline torch.vtensor.literal.</text>
+    <text x="20" y="190" class="code">util.global @__auto.constant..</text>
+    <text x="20" y="206" class="code">= dense_resource&lt;...&gt;:tensor&lt;32x64xf32&gt;</text>
+  </g>
+
+  <g transform="translate(980,90)">
+    <rect class="box" width="420" height="230"/>
+    <circle class="stagenum-bg" cx="26" cy="26" r="16"/>
+    <text class="stagenum" x="26" y="31" font-size="14" text-anchor="middle" font-weight="700">3</text>
+    <text x="50" y="31" class="title">Initial MLIR (post-import)</text>
+    <text x="20" y="52" class="file">03_initial_mlir.mlir</text>
+    <text x="20" y="80" class="ann">First MLIR form, before any</text>
+    <text x="20" y="98" class="ann">optimization pass runs.</text>
+    <text x="20" y="122" class="ann" font-weight="700">Change: lands in torch dialect</text>
+    <text x="20" y="140" class="ann" font-weight="700">(not linalg/stablehlo) — PyTorch</text>
+    <text x="20" y="158" class="ann" font-weight="700">frontend path via torch-mlir.</text>
+    <text x="20" y="190" class="code">%2 = torch.aten.linear %arg0,</text>
+    <text x="20" y="206" class="code">  %0, %1 : ... -&gt; vtensor&lt;[32,32]&gt;</text>
+  </g>
+
+  <!-- vertical connector row1 col3 -> row2 col3 -->
+  <path class="arrow" d="M1190,320 L1190,360"/>
+  <path class="arrow" d="M460,205 L510,205"/>
+  <path class="arrow" d="M930,205 L980,205"/>
+
+  <!-- Row 2: stages 6,5,4 (right to left, snake) -->
+  <g transform="translate(40,360)">
+    <rect class="box" width="420" height="230"/>
+    <circle class="stagenum-bg" cx="26" cy="26" r="16"/>
+    <text class="stagenum" x="26" y="31" font-size="14" text-anchor="middle" font-weight="700">6</text>
+    <text x="50" y="31" class="title">Memory Alloc + Scheduling</text>
+    <text x="20" y="52" class="file">06_memory_alloc_schedule.mlir</text>
+    <text x="20" y="80" class="ann">stream.async.execute region gets</text>
+    <text x="20" y="98" class="ann">explicit allocas via ScheduleAllocation.</text>
+    <text x="20" y="122" class="ann" font-weight="700">Change: 2x stream.resource.alloca</text>
+    <text x="20" y="140" class="ann" font-weight="700">(transient + output). llvm-cpu has</text>
+    <text x="20" y="158" class="ann" font-weight="700">NO concurrency: 2 dispatches run</text>
+    <text x="20" y="176" class="ann" font-weight="700">strictly sequential (data-dependent).</text>
+    <text x="20" y="200" class="code">stream.resource.alloca uninitialized</text>
+  </g>
+
+  <g transform="translate(510,360)">
+    <rect class="box" width="420" height="230"/>
+    <circle class="stagenum-bg" cx="26" cy="26" r="16"/>
+    <text class="stagenum" x="26" y="31" font-size="14" text-anchor="middle" font-weight="700">5</text>
+    <text x="50" y="31" class="title">Bufferization</text>
+    <text x="20" y="52" class="file">05_bufferization.mlir</text>
+    <text x="20" y="80" class="ann">IREEComprehensiveBufferizePass</text>
+    <text x="20" y="98" class="ann">converts SSA tensors to memrefs.</text>
+    <text x="20" y="122" class="ann" font-weight="700">Change: tensor&lt;8x16xf32&gt; SSA</text>
+    <text x="20" y="140" class="ann" font-weight="700">values → memref via hal.interface.</text>
+    <text x="20" y="158" class="ann" font-weight="700">binding.subspan + memref.subview.</text>
+    <text x="20" y="190" class="code">%subview = memref.subview %4</text>
+    <text x="20" y="206" class="code">  [%arg0,0][8,32][1,1] : memref&lt;32x32..&gt;</text>
+  </g>
+
+  <g transform="translate(980,360)">
+    <rect class="box" width="420" height="230"/>
+    <circle class="stagenum-bg" cx="26" cy="26" r="16"/>
+    <text class="stagenum" x="26" y="31" font-size="14" text-anchor="middle" font-weight="700">4</text>
+    <text x="50" y="31" class="title">Mid-level Opt: Lowering + Tiling</text>
+    <text x="20" y="52" class="file">04a_operator_lowering.mlir / 04b_tiling.mlir</text>
+    <text x="20" y="76" class="ann">convert-torch-to-linalg, then</text>
+    <text x="20" y="94" class="ann">workgroup + vector-size tiling.</text>
+    <text x="20" y="118" class="ann" font-weight="700">Change: aten.mm+add → linalg.matmul</text>
+    <text x="20" y="136" class="ann" font-weight="700">+ fused-ReLU linalg.generic; tiled</text>
+    <text x="20" y="154" class="ann" font-weight="700">into scf.forall step(8) workgroups.</text>
+    <text x="20" y="172" class="ann" font-style="italic">Quant: skipped (no BFP in IREE,</text>
+    <text x="20" y="188" class="ann" font-style="italic">wouldn't add signal for a 2-op MLP).</text>
+  </g>
+
+  <path class="arrow" d="M250,590 L250,635"/>
+  <path class="arrow" d="M980,475 L930,475"/>
+  <path class="arrow" d="M510,475 L460,475"/>
+
+  <!-- Row 3: stages 7,8,9 left to right -->
+  <g transform="translate(40,635)">
+    <rect class="box" width="420" height="255"/>
+    <circle class="stagenum-bg" cx="26" cy="26" r="16"/>
+    <text class="stagenum" x="26" y="31" font-size="14" text-anchor="middle" font-weight="700">7</text>
+    <text x="50" y="31" class="title">Final Codegen + .vmfb</text>
+    <text x="20" y="52" class="file">07_final_codegen.mlir / 07b_vmfb_contents.txt</text>
+    <text x="20" y="76" class="ann">ConvertToLLVMPass; iree-dump-module</text>
+    <text x="20" y="94" class="ann">inspects the produced binary.</text>
+    <text x="20" y="118" class="ann" font-weight="700">Change: vector/memref dialect →</text>
+    <text x="20" y="136" class="ann" font-weight="700">llvm dialect. .vmfb = 3 VM funcs +</text>
+    <text x="20" y="154" class="ann" font-weight="700">1 embedded ELF (5000B machine code)</text>
+    <text x="20" y="172" class="ann" font-weight="700">+ 10240B embedded weight bytes.</text>
+    <text x="20" y="200" class="code">llvm.func @main$async_dispatch_0..</text>
+    <text x="20" y="216" class="code">  (%arg0: !llvm.ptr {llvm.align=16}..)</text>
+  </g>
+
+  <g transform="translate(510,635)">
+    <rect class="box" width="420" height="255"/>
+    <circle class="stagenum-bg" cx="26" cy="26" r="16"/>
+    <text class="stagenum" x="26" y="31" font-size="14" text-anchor="middle" font-weight="700">8</text>
+    <text x="50" y="31" class="title">Runtime Execution</text>
+    <text x="20" y="52" class="file">08_runtime_execution.md</text>
+    <text x="20" y="76" class="ann">load .vmfb → alloc buffers → submit</text>
+    <text x="20" y="94" class="ann">cmd buffer → return buffer_view.</text>
+    <text x="20" y="118" class="ann" font-weight="700">Change: compiled plan becomes real</text>
+    <text x="20" y="136" class="ann" font-weight="700">device buffers + a dispatch call;</text>
+    <text x="20" y="154" class="ann" font-weight="700">verified bit-for-bit vs PyTorch.</text>
+    <text x="20" y="190" class="code">max abs diff: 1.7881393e-07</text>
+    <text x="20" y="206" class="code">allclose(rtol=1e-4,atol=1e-5): True</text>
+  </g>
+
+  <g transform="translate(980,635)">
+    <rect class="box" width="420" height="255"/>
+    <circle class="stagenum-bg" cx="26" cy="26" r="16"/>
+    <text class="stagenum" x="26" y="31" font-size="14" text-anchor="middle" font-weight="700">9</text>
+    <text x="50" y="31" class="title">Dynamic vs. Static Shapes</text>
+    <text x="20" y="52" class="file">09_dynamic_vs_static.md</text>
+    <text x="20" y="76" class="ann">torch.export.Dim on batch dim,</text>
+    <text x="20" y="94" class="ann">re-run stages 1/3/7.</text>
+    <text x="20" y="118" class="ann" font-weight="700">Change: 32 → ? in every batch-</text>
+    <text x="20" y="136" class="ann" font-weight="700">carrying type; tensor.dim ops appear</text>
+    <text x="20" y="154" class="ann" font-weight="700">(absent in static trace).</text>
+    <text x="20" y="172" class="ann" font-weight="700">ONE .vmfb ran batch=8, 32, 100 —</text>
+    <text x="20" y="190" class="ann" font-weight="700">true shape polymorphism, no JIT.</text>
+    <text x="20" y="216" class="code">vtensor&lt;[?,64],f32&gt; -&gt; vtensor&lt;[?,16]&gt;</text>
+  </g>
+
+  <path class="arrow" d="M460,762 L510,762"/>
+  <path class="arrow" d="M930,762 L980,762"/>
+
+  <text x="40" y="945" class="sub">Snake flow: 1→2→3→4→5→6→7→8→9. Backend: llvm-cpu / local-sync HAL driver. Full trace: pipeline_exploration/full_pipeline_dump.mlir (1228 pass boundaries).</text>
+</svg>

@@ -1,0 +1,55 @@
+=== torch.export.export(model, example_inputs) ===
+
+--- graph_module.graph (tabular) ---
+opcode         name          target               args                              kwargs
+-------------  ------------  -------------------  --------------------------------  --------
+placeholder    p_fc1_weight  p_fc1_weight         ()                                {}
+placeholder    p_fc1_bias    p_fc1_bias           ()                                {}
+placeholder    p_fc2_weight  p_fc2_weight         ()                                {}
+placeholder    p_fc2_bias    p_fc2_bias           ()                                {}
+placeholder    x             x                    ()                                {}
+call_function  linear        aten.linear.default  (x, p_fc1_weight, p_fc1_bias)     {}
+call_function  relu          aten.relu.default    (linear,)                         {}
+call_function  linear_1      aten.linear.default  (relu, p_fc2_weight, p_fc2_bias)  {}
+output         output        output               ((linear_1,),)                    {}
+
+
+--- exported.graph_module (printed module) ---
+GraphModule()
+
+
+
+def forward(self, p_fc1_weight, p_fc1_bias, p_fc2_weight, p_fc2_bias, x):
+    linear = torch.ops.aten.linear.default(x, p_fc1_weight, p_fc1_bias);  x = p_fc1_weight = p_fc1_bias = None
+    relu = torch.ops.aten.relu.default(linear);  linear = None
+    linear_1 = torch.ops.aten.linear.default(relu, p_fc2_weight, p_fc2_bias);  relu = p_fc2_weight = p_fc2_bias = None
+    return (linear_1,)
+    
+# To see more debug info, please use `graph_module.print_readable()`
+
+--- exported program (full ExportedProgram repr) ---
+ExportedProgram:
+    class GraphModule(torch.nn.Module):
+        def forward(self, p_fc1_weight: "f32[32, 64]", p_fc1_bias: "f32[32]", p_fc2_weight: "f32[16, 32]", p_fc2_bias: "f32[16]", x: "f32[32, 64]"):
+            # File: /tmp/claude-1000/-home-vinguyen-Documents-programming-iree/a52be9a2-2334-43c6-ae7c-615366b38bfc/scratchpad/venv/lib64/python3.14/site-packages/torch/nn/modules/linear.py:134 in forward, code: return F.linear(input, self.weight, self.bias)
+            linear: "f32[32, 32]" = torch.ops.aten.linear.default(x, p_fc1_weight, p_fc1_bias);  x = p_fc1_weight = p_fc1_bias = None
+    
+            # File: /tmp/claude-1000/-home-vinguyen-Documents-programming-iree/a52be9a2-2334-43c6-ae7c-615366b38bfc/scratchpad/venv/lib64/python3.14/site-packages/torch/nn/modules/activation.py:143 in forward, code: return F.relu(input, inplace=self.inplace)
+            relu: "f32[32, 32]" = torch.ops.aten.relu.default(linear);  linear = None
+    
+            # File: /tmp/claude-1000/-home-vinguyen-Documents-programming-iree/a52be9a2-2334-43c6-ae7c-615366b38bfc/scratchpad/venv/lib64/python3.14/site-packages/torch/nn/modules/linear.py:134 in forward, code: return F.linear(input, self.weight, self.bias)
+            linear_1: "f32[32, 16]" = torch.ops.aten.linear.default(relu, p_fc2_weight, p_fc2_bias);  relu = p_fc2_weight = p_fc2_bias = None
+            return (linear_1,)
+    
+Graph signature: 
+    # inputs
+    p_fc1_weight: PARAMETER target='fc1.weight'
+    p_fc1_bias: PARAMETER target='fc1.bias'
+    p_fc2_weight: PARAMETER target='fc2.weight'
+    p_fc2_bias: PARAMETER target='fc2.bias'
+    x: USER_INPUT
+    
+    # outputs
+    linear_1: USER_OUTPUT
+    
+Range constraints: {}

@@ -1,0 +1,29 @@
+09b_initial_mlir_dynamic.mlir:1:1: warning: while creating CPU target: 
+Defaulting to targeting a generic CPU for the target architecture will result in poor performance. Please specify a target CPU and/or a target CPU feature set. If it is intended to target a generic CPU, specify "generic" as the CPU.
+
+This can be done in two ways:
+1. With command-line flags:
+    --iree-llvmcpu-target-cpu=...
+    --iree-llvmcpu-target-cpu-features=...
+2. Within the IR:
+    #hal.executable.target< ... , cpu="...", cpu_features="...">
+
+In the rest of this message, these fields are referred to as just `cpu` and `cpu_features`.
+
+Examples:
+
+    cpu=generic
+        Target a generic CPU of the target architecture. The generated code will have poor performance, but will run on any CPU.
+
+    cpu=host
+        Target the host CPU. The generated code will have optimal performance on the host CPU but will crash on other CPUs not supporting the same CPU features.
+
+    cpu="name"
+        Target a specific CPU. This is mostly used on x86. The accepted values are the same as in Clang command lines.
+        List of accepted x86 CPUs: nocona, core2, penryn, bonnell, atom, silvermont, slm, goldmont, goldmont-plus, tremont, nehalem, corei7, westmere, sandybridge, corei7-avx, ivybridge, core-avx-i, haswell, core-avx2, broadwell, skylake, skylake-avx512, skx, cascadelake, cooperlake, cannonlake, icelake-client, rocketlake, icelake-server, tigerlake, sapphirerapids, alderlake, raptorlake, meteorlake, arrowlake, arrowlake-s, lunarlake, gracemont, pantherlake, wildcatlake, novalake, sierraforest, grandridge, graniterapids, graniterapids-d, emeraldrapids, clearwaterforest, diamondrapids, knl, knm, k8, athlon64, athlon-fx, opteron, k8-sse3, athlon64-sse3, opteron-sse3, amdfam10, barcelona, btver1, btver2, bdver1, bdver2, bdver3, bdver4, znver1, znver2, znver3, znver4, znver5, znver6, x86-64, x86-64-v2, x86-64-v3, x86-64-v4
+
+    cpu_features="+feature1,..."
+        Target a CPU supporting the comma-separated of (+-prefixed) features. The accepted values are the same as in Clang command lines.
+
+module @module {
+^

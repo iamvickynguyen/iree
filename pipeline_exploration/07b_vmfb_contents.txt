@@ -1,0 +1,273 @@
+//===--------------------------------------------------------------------------------------------------------------===//
+// @module : version 0
+//===--------------------------------------------------------------------------------------------------------------===//
+
+Requirements: 0000000C
+
+Required Types:
+  [  0] i32
+  [  1] i64
+  [  2] !hal.allocator
+  [  3] !hal.buffer
+  [  4] !hal.buffer_view
+  [  5] !hal.command_buffer
+  [  6] !hal.device
+  [  7] !hal.executable
+  [  8] !hal.fence
+  [  9] !hal.file
+  [ 10] !vm.buffer
+
+Module Dependencies:
+  hal, version >= 6, required
+
+Imported Functions:
+  [  0] hal.ex.file.from_memory(!vm.ref<?>, i64, i32, !vm.ref<?>, i64, i64, i32) -> (!vm.ref<?>)
+  [  1] hal.allocator.allocate(!vm.ref<?>, i64, i32, i32, i64) -> (!vm.ref<?>)
+  [  2] hal.allocator.import(!vm.ref<?>, i32, i64, i32, i32, !vm.ref<?>, i64, i64) -> (!vm.ref<?>)
+  [  3] hal.buffer.assert(!vm.ref<?>, !vm.ref<?>, !vm.ref<?>, i64, i32, i32) -> ()
+  [  4] hal.buffer_view.create(!vm.ref<?>, i64, i64, i32, i32, tuple<i64>...) -> (!vm.ref<?>)
+  [  5] hal.buffer_view.assert(!vm.ref<?>, !vm.ref<?>, i32, i32, tuple<i64>...) -> ()
+  [  6] hal.buffer_view.buffer(!vm.ref<?>) -> (!vm.ref<?>)
+  [  7] hal.command_buffer.create(!vm.ref<?>, i32, i32, i64, i32) -> (!vm.ref<?>)
+  [  8] hal.command_buffer.finalize(!vm.ref<?>) -> ()
+  [  9] hal.command_buffer.execution_barrier(!vm.ref<?>, i32, i32, i64) -> ()
+  [ 10] hal.command_buffer.dispatch(!vm.ref<?>, !vm.ref<?>, i32, i32, i32, i32, i64, tuple<i32>..., tuple<i32, i32, !vm.ref<?>, i64, i64>...) -> ()
+  [ 11] hal.device.allocator(!vm.ref<?>) -> (!vm.ref<?>)
+  [ 12] hal.device.query.i64(!vm.ref<?>, !vm.ref<?>, !vm.ref<?>) -> (i32, i64)
+  [ 13] hal.device.queue.alloca(!vm.ref<?>, i64, !vm.ref<?>, !vm.ref<?>, i64, i32, i32, i64, i64) -> (!vm.ref<?>)
+  [ 14] hal.device.queue.dealloca(!vm.ref<?>, i64, !vm.ref<?>, !vm.ref<?>, !vm.ref<?>, i64) -> ()
+  [ 15] hal.device.queue.read(!vm.ref<?>, i64, !vm.ref<?>, !vm.ref<?>, !vm.ref<?>, i64, !vm.ref<?>, i64, i64, i64) -> ()
+  [ 16] hal.device.queue.execute.indirect(!vm.ref<?>, i64, !vm.ref<?>, !vm.ref<?>, !vm.ref<?>, i64, tuple<!vm.ref<?>, i64, i64>...) -> ()
+  [ 17] hal.devices.count() -> (i32)
+  [ 18] hal.devices.get(i32) -> (!vm.ref<?>)
+  [ 19] hal.executable.create(!vm.ref<?>, i64, !vm.ref<?>, !vm.ref<?>, !vm.ref<?>) -> (!vm.ref<?>)
+  [ 20] hal.fence.create(!vm.ref<?>, i64) -> (!vm.ref<?>)
+  [ 21] hal.fence.join(i64, tuple<!vm.ref<?>>...) -> (!vm.ref<?>)
+  [ 22] hal.fence.await(i32, i64, tuple<!vm.ref<?>>...) -> (i32)
+
+Exported Functions:
+  [  0] main$async(!vm.ref<?>, !vm.ref<?>, !vm.ref<?>) -> (!vm.ref<?>)
+  [  1] main(!vm.ref<?>) -> (!vm.ref<?>)
+  [  2] __init() -> ()
+
+//===--------------------------------------------------------------------------------------------------------------===//
+// Sections
+//===--------------------------------------------------------------------------------------------------------------===//
+
+Module State:
+  0 bytes, 4 refs, ~64 bytes total
+
+FlatBuffer: 6076 bytes
+  Bytecode: 2472 bytes
+  .rodata[  0] external    10240 bytes (offset 64 / 40h to 2840h)
+  .rodata[  1] embedded       13 bytes `hal.device.id`
+  .rodata[  2] embedded        6 bytes `local*`
+  .rodata[  3] embedded       21 bytes `hal.executable.format`
+  .rodata[  4] embedded       19 bytes `embedded-elf-x86_64`
+  .rodata[  5] external     5000 bytes (offset 10400 / 28A0h to 3C28h)
+  .rodata[  6] embedded        6 bytes `tensor`
+
+External .rodata: ~15240 bytes
+
+//===--------------------------------------------------------------------------------------------------------------===//
+// Bytecode : version 0
+//===--------------------------------------------------------------------------------------------------------------===//
+
+  # | Offset   |   Length | Blocks | i32 # | ref # | Requirements | Aliases
+----+----------+----------+--------+-------+-------+--------------+-----------------------------------------------------
+  0 | 00000000 |      364 |      1 |    20 |     5 | 00000008     | 
+  1 | 00000170 |      484 |      1 |    22 |     9 | 00000008     | main$async
+  2 | 00000358 |      100 |      2 |     4 |     4 | 0000000C     | main
+  3 | 000003C0 |     1510 |     16 |    26 |     9 | 0000000C     | __init
+
+//===--------------------------------------------------------------------------------------------------------------===//
+// Debug Information
+//===--------------------------------------------------------------------------------------------------------------===//
+// NOTE: debug databases are large and should be stripped in deployed artifacts.
+
+Locations: 9
+
+
+//===----------------------------------------------------------------------===//
+// Disassembly: module.__init (#0)
+//===----------------------------------------------------------------------===//
+[00000000]    <block>
+[00000001]    %i0 = vm.const.i32 13  // 0x0000000D
+[00000008]    %i1 = vm.const.i32 28  // 0x0000001C
+[0000000F]    %i2 = vm.const.i32 2  // 0x00000002
+[00000016]    %r0 = vm.const.ref.zero
+[00000019]    %i3 = vm.const.i32 1  // 0x00000001
+[00000020]    %i4 = vm.const.i32 4  // 0x00000004
+[00000027]    %i5 = vm.const.i32 3  // 0x00000003
+[0000002E]    %i6 = vm.const.i32.zero
+[00000031]    %i8:9 = vm.const.i64 2048  // 0x0000000000000800
+[0000003C]    %i10:11 = vm.const.i64 4096  // 0x0000000000001000
+[00000047]    %i12:13 = vm.const.i64 10240  // 0x0000000000002800
+[00000052]    %i14:15 = vm.const.i64 8192  // 0x0000000000002000
+[0000005D]    %i16:17 = vm.const.i64.zero
+[00000060]    %i18:19 = vm.const.i64 -1  // 0xFFFFFFFFFFFFFFFF
+[0000006B]    %r1 = vm.global.load.ref .refs[0] : !hal.device
+[00000076]    %r2 = vm.global.load.ref .refs[2] : !hal.buffer
+[00000081]    %r3 = vm.global.load.ref .refs[1] : !hal.executable
+[0000008C]    %r4 = vm.call @hal.command_buffer.create(%R1, %i6, %i5, %i18, %i5)
+[000000A2]    vm.call.variadic @hal.command_buffer.dispatch(%r4, %r3, %i6, %i4, %i3, %i3, %i16, %i6, %i6, %r0, %i16, %i14, %i6, %i6, %r2, %i16, %i12, %i6, %i2, %r0, %i16, %i10)
+[000000EC]    vm.call @hal.command_buffer.execution_barrier(%r4, %i1, %i0, %i16)
+[000000FE]    vm.call.variadic @hal.command_buffer.dispatch(%r4, %R3, %i3, %i4, %i3, %i3, %i16, %i6, %i2, %r0, %i16, %i10, %i6, %i6, %R2, %i16, %i12, %i6, %i3, %R0, %i16, %i8)
+[00000148]    vm.call @hal.command_buffer.execution_barrier(%r4, %i1, %i0, %i16)
+[0000015A]    vm.call @hal.command_buffer.finalize(%r4)
+[00000166]    vm.return %R4
+
+//===----------------------------------------------------------------------===//
+// Disassembly: module.main$async (#1)
+//===----------------------------------------------------------------------===//
+[00000000]    <block>
+[00000001]    %i0 = vm.const.i32 16  // 0x00000010
+[00000008]    %i1 = vm.const.i32 1  // 0x00000001
+[0000000F]    %i2 = vm.const.i32 553648160  // 0x21000020
+[00000016]    %i3 = vm.const.i32 3075  // 0x00000C03
+[0000001D]    %i4 = vm.const.i32 48  // 0x00000030
+[00000024]    %i6:7 = vm.const.i64 2048  // 0x0000000000000800
+[0000002F]    %i8:9 = vm.const.i64.zero
+[00000032]    %i10:11 = vm.const.i64 4096  // 0x0000000000001000
+[0000003D]    %i12:13 = vm.const.i64 8192  // 0x0000000000002000
+[00000048]    %i14:15 = vm.const.i64 64  // 0x0000000000000040
+[00000053]    %i16:17 = vm.const.i64 32  // 0x0000000000000020
+[0000005E]    %i18:19 = vm.const.i64 -1  // 0xFFFFFFFFFFFFFFFF
+[00000069]    %i20:21 = vm.const.i64 16  // 0x0000000000000010
+[00000074]    %r3 = vm.global.load.ref .refs[0] : !hal.device
+[0000007F]    %r4 = vm.global.load.ref .refs[3] : !hal.command_buffer
+[0000008A]    %r5 = vm.const.ref.rodata 6  // 0x00007f5a91a6ad58 6b
+[00000091]    vm.call.variadic @hal.buffer_view.assert(%r0, %r5, %i2, %i1, %i16, %i14)
+[000000B2]    %r6 = vm.call @hal.buffer_view.buffer(%R0)
+[000000C0]    %r0 = vm.call @hal.device.allocator(%r3)
+[000000CE]    vm.call @hal.buffer.assert(%r6, %R5, %R0, %i12, %i0, %i3)
+[000000E4]    %r0 = vm.call @hal.fence.create(%r3, %i8)
+[000000F4]    %r5 = vm.call @hal.device.queue.alloca(%r3, %i18, %r1, %r0, %i8, %i4, %i3, %i6, %i8)
+[00000112]    %r7 = vm.call @hal.fence.create(%r3, %i8)
+[00000122]    %r8 = vm.call @hal.device.queue.alloca(%r3, %i18, %R1, %r7, %i8, %i4, %i3, %i10, %i8)
+[00000140]    %r7 = vm.call.variadic @hal.fence.join(%i8, %R0, %R7)
+[00000158]    %r0 = vm.call @hal.fence.create(%r3, %i8)
+[00000168]    vm.call.variadic @hal.device.queue.execute.indirect(%r3, %i18, %R7, %r0, %R4, %i8, %R6, %i8, %i12, %r5, %i8, %i6, %r8, %i8, %i10)
+[000001A0]    vm.call @hal.device.queue.dealloca(%R3, %i18, %R0, %R2, %R8, %i8)
+[000001B6]    %r0 = vm.call.variadic @hal.buffer_view.create(%R5, %i8, %i6, %i2, %i1, %i16, %i20)
+[000001DE]    vm.return %R0
+
+//===----------------------------------------------------------------------===//
+// Disassembly: module.main (#2)
+//===----------------------------------------------------------------------===//
+[00000000]    <block>
+[00000001]    %r1 = vm.const.ref.zero
+[00000004]    %i0 = vm.const.i32 -1  // 0xFFFFFFFF
+[0000000B]    %i2:3 = vm.const.i64.zero
+[0000000E]    %i1 = vm.const.i32.zero
+[00000011]    %r2 = vm.call @hal.devices.get(%i1)
+[0000001E]    %r3 = vm.call @hal.fence.create(%R2, %i2)
+[0000002E]    %r0 = vm.call @module:1(%R0, %R1, %r3)
+[00000040]    vm.call.variadic.yieldable @hal.fence.await(%i0, %i2, %R3) -> ^0000005E(%i0)
+[0000005E]    <block>
+[0000005F]    vm.return %R0
+
+//===----------------------------------------------------------------------===//
+// Disassembly: module.__init (#3)
+//===----------------------------------------------------------------------===//
+[00000000]    <block>
+[00000001]    %r0 = vm.const.ref.zero
+[00000004]    %i0 = vm.const.i32 1  // 0x00000001
+[0000000B]    %r1 = vm.const.ref.zero
+[0000000E]    %i2:3 = vm.const.i64 1  // 0x0000000000000001
+[00000019]    %i1 = vm.const.i32 18  // 0x00000012
+[00000020]    %i4:5 = vm.const.i64 -1  // 0xFFFFFFFFFFFFFFFF
+[0000002B]    %i6 = vm.const.i32 14  // 0x0000000E
+[00000032]    %i7 = vm.const.i32 -1  // 0xFFFFFFFF
+[00000039]    %i8 = vm.const.i32.zero
+[0000003C]    %i10:11 = vm.const.i64.zero
+[0000003F]    %r2 = vm.const.ref.zero
+[00000042]    %i9 = vm.const.i32 48  // 0x00000030
+[00000049]    %i12 = vm.const.i32 527363  // 0x00080C03
+[00000050]    %i14:15 = vm.const.i64 10240  // 0x0000000000002800
+[0000005B]    %r3 = vm.const.ref.rodata 0  // 0x00007f5a91a6b840 10240b
+[00000062]    %i13 = vm.call @hal.devices.count()
+[0000006E]    %i16:17 = vm.ext.i32.i64.s %i13
+[00000073]    vm.br ^0000008E(%r1->%r4, %i10->%i18, %i11->%i19, %i10->%i20, %i11->%i21)
+[0000008E]    <block>
+[0000008F]    %i13 = vm.cmp.nz.ref %r4
+[00000094]    %i13 = vm.xor.i32 %i13, %i0
+[0000009B]    %i22 = vm.cmp.lt.i64.s %i18:19, %i16:17
+[000000A2]    %i22 = vm.and.i32 %i13, %i22
+[000000A9]    vm.cond_br %i22, ^000000B8(), ^00000196()
+[000000B8]    <block>
+[000000B9]    vm.discard.refs %r4
+[000000BE]    %i22 = vm.trunc.i64.i32 %i18:19
+[000000C3]    %r5 = vm.call @hal.devices.get(%i22)
+[000000D0]    %r6 = vm.const.ref.rodata 1  // 0x00007f5a91a6accc 13b
+[000000D7]    %r7 = vm.const.ref.rodata 2  // 0x00007f5a91a6ace8 6b
+[000000DE]    %i22, %i24 = vm.call @hal.device.query.i64(%r5, %R6, %R7)
+[000000F2]    %i23 = vm.cmp.nz.i64 %i24:25
+[000000F7]    %i23 = vm.select.i32 %i22 ? %i23 : %i8
+[00000100]    vm.cond_br %i23, ^00000114(), ^00000150(%i8->%i22)
+[00000114]    <block>
+[00000115]    %r6 = vm.const.ref.rodata 3  // 0x00007f5a91a6acfc 21b
+[0000011C]    %r7 = vm.const.ref.rodata 4  // 0x00007f5a91a6ad20 19b
+[00000123]    %i22, %i24 = vm.call @hal.device.query.i64(%r5, %R6, %R7)
+[00000136]    %i23 = vm.cmp.nz.i64 %i24:25
+[0000013B]    %i23 = vm.select.i32 %i22 ? %i23 : %i8
+[00000144]    vm.br ^00000150(%i23->%i22)
+[00000150]    <block>
+[00000151]    %i23 = vm.cmp.eq.i64 %i20:21, %i10:11
+[00000158]    %i24:25 = vm.select.i64 %i22 ? %i2:3 : %i10:11
+[00000161]    %i24:25 = vm.add.i64 %i20:21, %i24:25
+[00000168]    %i23 = vm.and.i32 %i22, %i23
+[0000016F]    %r5 = vm.select.ref %i23 ? %R5 : %r1 -> !hal.device
+[0000017C]    %i18:19 = vm.add.i64 %i18:19, %i2:3
+[00000183]    vm.br ^0000008E(%R5->%r4, %i24->%i20, %i25->%i21)
+[00000196]    <block>
+[00000197]    vm.discard.refs %r1
+[0000019C]    vm.cond_br %i13, ^000001AC(), ^0000037E()
+[000001AC]    <block>
+[000001AD]    vm.discard.refs %r0, %r2, %r3, %r4
+[000001B8]    vm.fail %i1, "HAL device `__device_0` not found or unavailable: #hal.device.target<"local", [#hal.executable.target<"llvm-cpu", "embedded-elf-x86_64", {cpu = "", cpu_features = "", data_layout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128", iree.encoding.resolver = #iree_cpu.cpu_encoding_resolver<>, max_stack_allocation_size = 32768 : i64, native_vector_size = 16 : i64, target_triple = "x86_64-unknown-unknown-eabi-elf"}>]>"
+[0000037E]    <block>
+[0000037F]    %r1 = vm.const.ref.rodata 3  // 0x00007f5a91a6acfc 21b
+[00000386]    %r5 = vm.const.ref.rodata 4  // 0x00007f5a91a6ad20 19b
+[0000038D]    %i1, %i2 = vm.call @hal.device.query.i64(%r4, %R1, %r5)
+[000003A0]    %i13 = vm.cmp.nz.i64 %i2:3
+[000003A5]    %i13 = vm.select.i32 %i1 ? %i13 : %i8
+[000003AE]    %i2:3 = vm.select.i64 %i13 ? %i10:11 : %i4:5
+[000003B7]    %i1 = vm.cmp.eq.i64 %i2:3, %i10:11
+[000003BE]    vm.global.store.ref %r4, .refs[0] : !hal.device
+[000003C9]    vm.cond_br %i1, ^000003D8(), ^00000452()
+[000003D8]    <block>
+[000003D9]    %r1 = vm.const.ref.rodata 5  // 0x00007f5a91a6e0a0 5000b
+[000003E0]    %r6 = vm.call @hal.executable.create(%R4, %i4, %R5, %R1, %R0)
+[000003F6]    %r1 = vm.global.load.ref .refs[0] : !hal.device
+[00000401]    %r7 = vm.call @hal.device.allocator(%r1)
+[0000040E]    %r8 = vm.call @hal.allocator.import(%r7, %i0, %i4, %i9, %i12, %r3, %i10, %i14)
+[0000042A]    %i1 = vm.cmp.nz.ref %r8
+[0000042F]    vm.global.store.ref %R6, .refs[1] : !hal.executable
+[0000043A]    vm.cond_br %i1, ^00000556(%r2->%r0, %R8->%r2), ^000004E1()
+[00000452]    <block>
+[00000453]    vm.discard.refs %r0, %r2, %r3, %r4, %r5
+[00000460]    vm.fail %i6, "HAL device `__device_0` does not support any variant of executable `module_linked`; available formats: [embedded-elf-x86_64]"
+[000004E1]    <block>
+[000004E2]    vm.discard.refs %r8
+[000004E8]    %r0 = vm.call @hal.allocator.allocate(%R7, %i4, %i9, %i12, %i14)
+[000004FE]    %r4 = vm.call @hal.ex.file.from_memory(%r1, %i4, %i0, %R3, %i10, %i14, %i8)
+[00000518]    %r5 = vm.call @hal.fence.create(%r1, %i10)
+[00000528]    vm.call @hal.device.queue.read(%R1, %i4, %R2, %r5, %R4, %i10, %r0, %i10, %i14, %i10)
+[00000546]    vm.br ^0000056C(%R0->%r1, %R5->%r0)
+[00000556]    <block>
+[00000557]    vm.discard.refs %r3, %r1, %r7
+[00000560]    vm.br ^0000056C(%R2->%r1)
+[0000056C]    <block>
+[0000056D]    vm.call.variadic.yieldable @hal.fence.await(%i7, %i10, %R0) -> ^0000058A(%i0)
+[0000058A]    <block>
+[0000058B]    vm.cond_br %i0, ^000005C0(), ^0000059A()
+[0000059A]    <block>
+[0000059B]    vm.global.store.ref %R1, .refs[2] : !hal.buffer
+[000005A6]    %r0 = vm.call @module.__init()
+[000005B2]    vm.global.store.ref %R0, .refs[3] : !hal.command_buffer
+[000005BD]    vm.return 
+[000005C0]    <block>
+[000005C1]    vm.discard.refs %r1
+[000005C6]    vm.fail %i0, "failed to wait on timepoint"
+
